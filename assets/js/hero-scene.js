@@ -8,7 +8,7 @@
   var ctx = cv.getContext('2d');
   if (!ctx) return;
 
-  var W, H, dpr, M = 40, py, px, R, cy, S;
+  var calm = false, W, H, dpr, M = 40, py, px, R, cy, S;
   var layers = {}, cloudSprite, stars = [], clouds = [], seats = [];
   var mx = 0, my = 0, tx = 0, ty = 0, t0 = performance.now(), running = false, raf = 0;
 
@@ -39,15 +39,21 @@
     var r = host.getBoundingClientRect();
     W = Math.max(320, r.width); H = Math.max(480, r.height);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    S = H / 900; px = W / 2; py = H * 0.815;
-    R = Math.min(H * 0.5, W * (W < 700 ? 0.6 : 0.4)); cy = py - R * 0.985;
+    calm = host.hasAttribute('data-calm');
+    if (calm) {
+      S = Math.max(0.7, H / 900); px = W * (W < 760 ? 0.5 : 0.74); R = Math.min(H * 0.5, W * (W < 760 ? 0.5 : 0.25)); cy = H * 0.5; py = cy + R;
+    } else {
+      S = H / 900; px = W / 2; py = H * 0.815;
+      R = Math.min(H * 0.5, W * (W < 700 ? 0.6 : 0.4)); cy = py - R * 0.985;
+    }
 
     /* A: sky */
     var A = mk(W * dpr, H * dpr), a = A.getContext('2d'); a.scale(dpr, dpr);
     var g = a.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, '#03060a'); g.addColorStop(0.6, '#060b10'); g.addColorStop(1, '#0a1a1f');
     a.fillStyle = g; a.fillRect(0, 0, W, H);
-    var gl = a.createRadialGradient(px, py, 0, px, py, Math.max(W, H) * 0.55);
+    var gy = calm ? cy : py;
+    var gl = a.createRadialGradient(px, gy, 0, px, gy, Math.max(W, H) * (calm ? 0.42 : 0.55));
     gl.addColorStop(0, 'rgba(207,250,251,.55)'); gl.addColorStop(0.08, 'rgba(92,196,200,.30)'); gl.addColorStop(0.35, 'rgba(23,111,115,.14)'); gl.addColorStop(1, 'rgba(3,6,10,0)');
     a.fillStyle = gl; a.fillRect(0, 0, W, H);
     layers.A = A;
@@ -80,6 +86,7 @@
     b.fillStyle = inn; b.beginPath(); b.arc(px, cy, R, 0, 6.2832); b.fill();
     layers.B = B;
 
+    if (!calm) {
     /* ridges, built with side margin M so parallax never exposes an edge */
     function ridge(fn, fill, strokeG) {
       var c = mk((W + 2 * M) * dpr, H * dpr), x = c.getContext('2d'); x.scale(dpr, dpr); x.translate(M, 0);
@@ -116,6 +123,7 @@
     figure(px + 30 * u, -2, null, null, false);
     layers.D = near.c;
 
+    }
     /* cloud sprite */
     var cs = mk(520, 190), c2 = cs.getContext('2d'), rr = rng(7);
     for (var i = 0; i < 22; i++) {
@@ -169,17 +177,17 @@
     ctx.globalCompositeOperation = 'source-over';
     /* ridges, clouds, foreground */
     ctx.globalAlpha = fade;
-    ctx.drawImage(layers.C, (-M + mx * 8) * D, sy * 0.1 * D);
-    for (var c = 0; c < clouds.length; c++) {
+    if (layers.C) ctx.drawImage(layers.C, (-M + mx * 8) * D, sy * 0.1 * D);
+    for (var c = 0; layers.C && c < clouds.length; c++) {
       var cl = clouds[c]; if (!reduce) { cl.x += cl.v * 0.016; if (cl.x > W + 260) cl.x = -520 * cl.s; if (cl.x < -520 * cl.s - 20) cl.x = W + 260; }
       ctx.globalAlpha = fade * cl.a;
       ctx.drawImage(cloudSprite, (cl.x + mx * 12) * D, cl.y * D - 95 * cl.s * D, 520 * cl.s * D, 190 * cl.s * D);
     }
     ctx.globalAlpha = fade;
-    ctx.drawImage(layers.D, (-M + mx * 14) * D, 0);
+    if (layers.D) ctx.drawImage(layers.D, (-M + mx * 14) * D, 0);
     /* low clouds in front of the foreground, for depth */
     ctx.globalAlpha = fade * 0.3;
-    for (var c2 = 0; c2 < 3; c2++) {
+    for (var c2 = 0; layers.D && c2 < 3; c2++) {
       var cl2 = clouds[c2 * 3]; ctx.drawImage(cloudSprite, ((cl2.x * 1.3) % (W + 500) - 250 + mx * 18) * D, (H * 0.955) * D - 60 * D, 520 * 1.1 * D, 190 * 0.7 * D);
     }
     ctx.globalAlpha = 1;

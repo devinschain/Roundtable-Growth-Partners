@@ -427,3 +427,13 @@ body.pg-out{opacity:0;transition:opacity .26s ease}
 @keyframes ringpulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.98)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.03)}}
 .cine .cta-band .btn{background:#fff;color:#0b1c22!important;box-shadow:0 0 40px rgba(92,196,200,.4)}
 .cine footer{background:#03060a;border-top:1px solid rgba(255,255,255,.06)}
+
+/* calm hero scene on inner pages */
+.hero-plain .hero-media,.cs-hero .hero-media{position:absolute;top:0;bottom:0;left:0;right:0;-webkit-mask-image:none;mask-image:none;background:none;animation:none}
+.cs-hero{position:relative;overflow:hidden}.cs-hero>.wrap{position:relative;z-index:1}
+.cine .cs-hero .hero-media{opacity:.95}
+@media(max-width:760px){.hero-plain .hero-media,.cs-hero .hero-media{opacity:.5}}
+/* contain horizontal overflow from reveal offsets and marquee */
+html,body.cine{overflow-x:clip}
+.cine .marquee{overflow:hidden;max-width:100vw}
+@media(max-width:760px){.cine .pas-col,.cine .pas>*{min-width:0}}

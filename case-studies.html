@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="cine">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap bar">
   <a class="brand" href="index.html" aria-label="Roundtable Growth Partners home">
@@ -24,7 +24,7 @@
 
 <main id="main">
 
-<section class="hero cs-hero"><div class="wrap">
+<section class="hero cs-hero"><div class="hero-media" data-calm aria-hidden="true"></div><div class="wrap">
   <p class="eyebrow">Case studies</p>
   <h1>What this looks like in practice.</h1>
   <p class="lead">Three examples of how a focused growth system, built on testing, clear positioning and a single accountable operator, drives measurable results.</p>
@@ -128,4 +128,6 @@ n.addEventListener('click',e=>{if(e.target.tagName==='A'){n.classList.remove('op
 document.getElementById('y').textContent=new Date().getFullYear();
 </script>
 <script src="site.js?v=1" defer></script>
+<script src="assets/js/hero-scene.js?v=3" defer></script>
+<script src="assets/js/fx.js?v=1" defer></script>
 </body></html>
