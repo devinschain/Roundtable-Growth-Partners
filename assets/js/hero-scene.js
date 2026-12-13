@@ -143,22 +143,22 @@
     ctx.clearRect(0, 0, cv.width, cv.height);
     ctx.globalAlpha = 1; ctx.drawImage(layers.A, 0, 0);
     ctx.globalAlpha = fade;
-    var D = dpr;
+    var D = dpr, sy = Math.min(window.scrollY || 0, H * 1.3);
     /* stars */
     ctx.fillStyle = '#e8f6f7';
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i], tw = 0.55 + 0.45 * Math.sin(t * s.f + s.p);
       ctx.globalAlpha = fade * s.a * tw;
-      var sx = (s.x + mx * 5 * s.r) * D, sy = (s.y + my * 3 * s.r) * D, sz = Math.max(1, s.r * D);
-      ctx.fillRect(sx, sy, sz, sz);
+      var sx = (s.x + mx * 5 * s.r) * D, syy = (s.y + my * 3 * s.r + sy * 0.05 * s.r) * D, sz = Math.max(1, s.r * D);
+      ctx.fillRect(sx, syy, sz, sz);
     }
     /* ring + seats */
     var breath = 0.9 + 0.1 * Math.sin(t * 0.7);
     ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = ringA * breath; ctx.drawImage(layers.B, mx * 8 * D, my * 4 * D);
+    ctx.globalAlpha = ringA * breath; ctx.drawImage(layers.B, mx * 8 * D, (my * 4 + sy * 0.22) * D);
     for (var q = 0; q < seats.length; q++) {
       var st = seats[q], ang = st.a + t * 0.035;
-      var x = px + Math.cos(ang) * R + mx * 8, y = cy + Math.sin(ang) * R + my * 4;
+      var x = px + Math.cos(ang) * R + mx * 8, y = cy + Math.sin(ang) * R + my * 4 + sy * 0.22;
       var pulse = 0.7 + 0.3 * Math.sin(t * 1.3 + q * 1.7);
       var rad = (st.you ? 16 : 11) * Math.max(0.8, S) * (0.9 + 0.2 * pulse);
       var g = ctx.createRadialGradient(x * D, y * D, 0, x * D, y * D, rad * D);
@@ -169,7 +169,7 @@
     ctx.globalCompositeOperation = 'source-over';
     /* ridges, clouds, foreground */
     ctx.globalAlpha = fade;
-    ctx.drawImage(layers.C, (-M + mx * 8) * D, 0);
+    ctx.drawImage(layers.C, (-M + mx * 8) * D, sy * 0.1 * D);
     for (var c = 0; c < clouds.length; c++) {
       var cl = clouds[c]; if (!reduce) { cl.x += cl.v * 0.016; if (cl.x > W + 260) cl.x = -520 * cl.s; if (cl.x < -520 * cl.s - 20) cl.x = W + 260; }
       ctx.globalAlpha = fade * cl.a;
