@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /members.html
+Disallow: /playbook/
+Sitemap: https://www.roundtablegrowthpartners.com/sitemap.xml
