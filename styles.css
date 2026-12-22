@@ -1,8 +1,8 @@
 /* Roundtable Growth Partners v3: navy to blue, white cards, clean sans */
 :root{
-  --navy:#041230;--navy2:#071c4a;--blue:#0f56b8;--blue2:#2f78dc;--sky:#8fbdf0;--ice:#eaf2fd;
+  --navy:#041230;--navy2:#071c4a;--blue:#0b47a0;--blue2:#1f5fc0;--sky:#8fbdf0;--ice:#eaf2fd;
   --pale:#f4f8fd;--line:#dbe5f3;--ink:#0b1b3a;--muted:#52627d;--white:#fff;
-  --go:#0f56b8;--go-bg:#e3eeff;--hold:#8a5a00;--hold-bg:#fdf1d6;--stop:#8a2b2b;--stop-bg:#fbe5e5;--amber:#f2b134;
+  --go:#0b47a0;--go-bg:#e3eeff;--hold:#8a5a00;--hold-bg:#fdf1d6;--stop:#8a2b2b;--stop-bg:#fbe5e5;--amber:#f2b134;
   --serif:"Spectral",Georgia,"Times New Roman",serif;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --max:1160px;--r:20px;--shadow:0 18px 50px rgba(4,18,48,.14)
@@ -61,7 +61,7 @@ nav#nav a.l:hover,nav#nav a.l[aria-current]{background:rgba(255,255,255,.12)}
 .brand span{white-space:nowrap}
 
 /* hero */
-.hero{position:relative;color:#fff;padding:176px 0 190px;text-align:center;background:linear-gradient(180deg,#041230 0%,#06235a 30%,#0b44a0 56%,#2f78dc 80%,#7fb2ee 100%);overflow:hidden}
+.hero{position:relative;color:#fff;padding:176px 0 190px;text-align:center;background:linear-gradient(180deg,#030d24 0%,#041a45 30%,#08306f 56%,#1b55ad 80%,#4a86d4 100%);overflow:hidden}
 .hero::before,.hero::after{content:"";position:absolute;top:0;bottom:0;width:30%;background-image:radial-gradient(circle,rgba(255,255,255,.85) 1.6px,transparent 2px);background-size:22px 22px;pointer-events:none;opacity:.55}
 .hero::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
 .hero::after{right:0;-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
@@ -84,7 +84,7 @@ nav#nav a.l:hover,nav#nav a.l[aria-current]{background:rgba(255,255,255,.12)}
 /* scorecard */
 .score-wrap{margin-top:-128px;position:relative;z-index:3;padding:0 0 10px}
 .score{display:grid;grid-template-columns:5fr 7fr;background:#fff;border-radius:28px;box-shadow:var(--shadow);padding:12px;border:1px solid rgba(255,255,255,.6)}
-.score-l{background:linear-gradient(160deg,#0a2d73,#0f56b8);border-radius:20px;color:#fff;padding:30px 30px 28px;display:flex;flex-direction:column;gap:22px}
+.score-l{background:linear-gradient(160deg,#071f55,#0b47a0);border-radius:20px;color:#fff;padding:30px 30px 28px;display:flex;flex-direction:column;gap:22px}
 .stat{display:flex;justify-content:space-between;gap:20px}
 .stat small{display:block;font-size:.82rem;font-weight:600;color:#bcd2f4;letter-spacing:.03em}
 .stat b{display:block;font-size:clamp(3rem,5vw,4.2rem);line-height:1;letter-spacing:-.04em;font-weight:700}
@@ -120,7 +120,7 @@ nav#nav a.l:hover,nav#nav a.l[aria-current]{background:rgba(255,255,255,.12)}
 /* usual vs roundtable */
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .vcard{border-radius:var(--r);padding:34px;border:1px solid var(--line);background:#fff}
-.vcard.rt{background:linear-gradient(160deg,#071c4a,#0f56b8);color:#fff;border-color:transparent}
+.vcard.rt{background:linear-gradient(160deg,#051640,#0b47a0);color:#fff;border-color:transparent}
 .vcard .tag{font-size:.78rem;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .vcard.rt .tag{color:#bcd2f4}
 .vcard h3{font-size:1.6rem;margin:8px 0 22px}
@@ -214,7 +214,7 @@ nav#nav a.l:hover,nav#nav a.l[aria-current]{background:rgba(255,255,255,.12)}
 .person a{font-size:.9rem;font-weight:600;text-decoration:none}
 
 /* cta band */
-.ctaband{background:linear-gradient(160deg,#041230,#0b44a0);color:#fff;text-align:center;position:relative;overflow:hidden}
+.ctaband{background:linear-gradient(160deg,#030d24,#08306f);color:#fff;text-align:center;position:relative;overflow:hidden}
 .ctaband h2{max-width:20ch;margin:0 auto 18px;color:#fff}
 .ctaband p{color:#c9dbf7;max-width:52ch;margin:0 auto 30px;font-size:1.1rem}
 .ctaband .eyebrow{color:var(--sky)}
@@ -362,3 +362,14 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding
   .hdr-cta .btn.sm{padding:10px 14px;font-size:.88rem}
   .menu{padding:9px 12px}
 }
+
+/* quote band */
+.quote{background:linear-gradient(180deg,#030d24,#06235a);color:#fff;text-align:center;padding:92px 0}
+.quote .mark{font:700 5rem/1 var(--serif);color:var(--sky);height:44px;margin-bottom:10px}
+.quote blockquote{margin:0 auto;max-width:24em;font:600 clamp(1.5rem,3.2vw,2.4rem)/1.3 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.quote cite{display:block;margin-top:22px;font-style:normal;font-weight:600;color:#b9cdee}
+.quote .note{max-width:44ch;margin:12px auto 0;color:#8fb0e0}
+/* flow figure */
+.flow{margin:10px auto 0;max-width:900px}
+.flow svg{width:100%;height:auto;display:block}
+.flow figcaption{text-align:center;color:var(--muted);font-size:.88rem;margin-top:12px}
