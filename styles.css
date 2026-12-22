@@ -374,3 +374,31 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding
 .flow{margin:10px auto 0;max-width:900px}
 .flow svg{width:100%;height:auto;display:block}
 .flow figcaption{text-align:center;color:var(--muted);font-size:.88rem;margin-top:12px}
+
+/* how we work */
+.hws{display:grid;gap:22px}
+.hw{display:grid;grid-template-columns:230px 1fr;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 8px 28px rgba(4,18,48,.06)}
+.hw.first{border:2px solid var(--blue)}
+.hw-n{background:linear-gradient(160deg,#051640,#0b47a0);color:#fff;padding:28px;display:flex;flex-direction:column;gap:6px}
+.hw-n span{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-weight:700}
+.hw-n b{font-size:2.2rem;letter-spacing:-.03em;margin-top:10px}
+.hw-n small{color:#bcd2f4;font-weight:600}
+.hw-b{padding:28px 32px}
+.hw-b h3{font-size:1.4rem}
+.hw-b .nm{color:var(--blue);font-weight:600;margin:4px 0 0}
+.hw-r{display:grid;grid-template-columns:120px 1fr;gap:14px;border-top:1px solid var(--line);padding:13px 0}
+.hw-b h3+.hw-r,.hw-b .nm+.hw-r{margin-top:16px}
+.hw-r span{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.hw-r p{margin:0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.rtable{width:100%;border-collapse:collapse;min-width:680px;font-size:.96rem}
+.rtable th{background:var(--pale);text-align:left;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:14px 16px}
+.rtable td{padding:15px 16px;border-top:1px solid var(--line)}
+.rtable td:nth-child(n+3):nth-child(-n+5){font-variant-numeric:tabular-nums;font-weight:600}
+.faq details{border-top:1px solid var(--line);padding:16px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{font-weight:650;cursor:pointer;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--blue)}
+.faq details[open] summary::after{content:"\2212"}
+.faq p{margin:10px 0 0;color:var(--muted)}
+@media(max-width:720px){.hw{grid-template-columns:1fr}.hw-n{flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px;padding:20px}.hw-n b{margin:0;font-size:1.6rem}.hw-r{grid-template-columns:1fr;gap:4px}.hw-b{padding:22px 20px}}
