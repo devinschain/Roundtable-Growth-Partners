@@ -49,7 +49,7 @@ header.site{position:fixed;top:0;left:0;right:0;z-index:50;transition:background
 header.site.scrolled,header.site.solid{background:rgba(4,18,48,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:84px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff}
-.brand svg{width:46px;height:46px;flex:none}
+.brand svg{width:52px;height:52px;flex:none;filter:drop-shadow(0 0 10px rgba(143,189,240,.45))}
 .brand b{display:block;font:700 1.55rem/1 var(--serif);letter-spacing:-.01em}
 .brand small{display:block;white-space:nowrap;font:700 .62rem/1 var(--sans);letter-spacing:.34em;color:#aac4ee;margin-top:6px}
 nav#nav ul{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
@@ -62,7 +62,7 @@ nav#nav a.l:hover,nav#nav a.l[aria-current]{background:rgba(255,255,255,.12)}
 
 /* hero */
 .hero{position:relative;color:#fff;padding:176px 0 190px;text-align:center;background:linear-gradient(180deg,#030d24 0%,#041a45 30%,#08306f 56%,#1b55ad 80%,#4a86d4 100%);overflow:hidden}
-.hero::before,.hero::after{content:"";position:absolute;top:0;bottom:0;width:30%;background-image:radial-gradient(circle,rgba(255,255,255,.85) 1.6px,transparent 2px);background-size:22px 22px;pointer-events:none;opacity:.55}
+.hero::before,.hero::after{content:"";position:absolute;top:104px;bottom:0;width:30%;background-image:radial-gradient(circle,rgba(255,255,255,.85) 1.6px,transparent 2px);background-size:22px 22px;pointer-events:none;opacity:.55}
 .hero::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
 .hero::after{right:0;-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
 .hero .wrap{position:relative;z-index:1}
@@ -331,6 +331,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding
   .score{grid-template-columns:1fr}
 }
 @media(max-width:900px){
+  .hero::before,.hero::after{top:88px}
   .menu{display:inline-block}
   nav#nav{position:absolute;top:84px;left:0;right:0;background:rgba(4,18,48,.97);padding:10px 20px 22px;display:none;border-top:1px solid rgba(255,255,255,.1)}
   nav#nav.open{display:block}
